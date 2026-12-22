@@ -5,6 +5,20 @@ import { redirect } from 'next/navigation'
 import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
 
+function formatAuthError(message: string): string {
+  const lower = message.toLowerCase()
+  if (lower.includes('fetch') || lower.includes('network') || lower.includes('enotfound') || lower.includes('timeout')) {
+    return 'Sunucuya şu anda ulaşılamıyor. Lütfen bağlantınızı kontrol edin veya Demo Modu ile devam edin.'
+  }
+  if (lower.includes('already registered') || lower.includes('already exists')) {
+    return 'Bu e-posta adresi ile zaten bir hesap bulunuyor.'
+  }
+  if (lower.includes('password')) {
+    return 'Şifre en az 8 karakter olmalıdır.'
+  }
+  return message
+}
+
 export async function login(formData: FormData) {
   const email = (formData.get('email') as string)?.trim()
   const password = formData.get('password') as string
@@ -33,8 +47,12 @@ export async function login(formData: FormData) {
     })
 
     if (error) {
-      if (error.message.toLowerCase().includes('email') && error.message.toLowerCase().includes('confirm')) {
+      const lower = error.message.toLowerCase()
+      if (lower.includes('email') && lower.includes('confirm')) {
         redirect('/login?error=email_not_confirmed')
+      }
+      if (lower.includes('fetch') || lower.includes('network') || lower.includes('enotfound') || lower.includes('timeout')) {
+        redirect(`/login?error=${encodeURIComponent(formatAuthError(error.message))}`)
       }
       redirect('/login?error=invalid_credentials')
     }
@@ -94,7 +112,7 @@ export async function signup(formData: FormData) {
     })
 
     if (error) {
-      redirect(`/register?error=${encodeURIComponent(error.message)}`)
+      redirect(`/register?error=${encodeURIComponent(formatAuthError(error.message))}`)
     }
 
     if (data.user) {

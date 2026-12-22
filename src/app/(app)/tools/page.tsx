@@ -118,9 +118,11 @@ export default function ToolsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             
             {/* 1. SAT Doğum Tarihi */}
-            <div 
+            <button
+              type="button"
               onClick={() => setActiveTool('due-date')}
               style={{
+                width: '100%', textAlign: 'left',
                 display: 'flex', alignItems: 'center', gap: '16px',
                 padding: '18px', background: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-light)',
@@ -135,12 +137,14 @@ export default function ToolsPage() {
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>40 haftalık gebelik ve SAT hesaplayıcı</div>
               </div>
               <ChevronRight size={20} color="var(--text-subtle)" />
-            </div>
+            </button>
 
             {/* 2. Atak Haftası */}
-            <div 
+            <button
+              type="button"
               onClick={() => setActiveTool('leap')}
               style={{
+                width: '100%', textAlign: 'left',
                 display: 'flex', alignItems: 'center', gap: '16px',
                 padding: '18px', background: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-light)',
@@ -155,12 +159,14 @@ export default function ToolsPage() {
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>Düzeltilmiş yaşa göre 10 zihinsel sıçrama hesabı</div>
               </div>
               <ChevronRight size={20} color="var(--text-subtle)" />
-            </div>
+            </button>
 
             {/* 3. Persentil Hesaplayıcı */}
-            <div 
+            <button
+              type="button"
               onClick={() => setActiveTool('percentile')}
               style={{
+                width: '100%', textAlign: 'left',
                 display: 'flex', alignItems: 'center', gap: '16px',
                 padding: '18px', background: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-light)',
@@ -175,12 +181,14 @@ export default function ToolsPage() {
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>WHO standartlarında boy ve kilo persentili</div>
               </div>
               <ChevronRight size={20} color="var(--text-subtle)" />
-            </div>
+            </button>
 
             {/* 4. Uyanıklık Pencereleri */}
-            <div 
+            <button
+              type="button"
               onClick={() => setActiveTool('wake-window')}
               style={{
+                width: '100%', textAlign: 'left',
                 display: 'flex', alignItems: 'center', gap: '16px',
                 padding: '18px', background: 'var(--bg-surface)',
                 borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-light)',
@@ -195,7 +203,7 @@ export default function ToolsPage() {
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>0-24 ay bebek uyanıklık ve gündüz uyku süreleri</div>
               </div>
               <ChevronRight size={20} color="var(--text-subtle)" />
-            </div>
+            </button>
 
             {/* 5. Beyaz Gürültü Çalar */}
             <Link 

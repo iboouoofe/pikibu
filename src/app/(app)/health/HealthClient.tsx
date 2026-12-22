@@ -233,8 +233,8 @@ export default function HealthClient({ dbVaccines, baby }: { dbVaccines: any[], 
                         <span style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-primary)' }}>{v.nameTr || v.name}</span>
                         <span className="badge badge-coral" style={{ fontSize: '10px' }}>{v.ageMonths}. Ay</span>
                       </div>
-                      {v.description && (
-                        <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.4 }}>{v.description}</div>
+                      {(v.descriptionTr || v.description) && (
+                        <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.4 }}>{v.descriptionTr || v.description}</div>
                       )}
                     </div>
 
@@ -449,9 +449,9 @@ export default function HealthClient({ dbVaccines, baby }: { dbVaccines: any[], 
                             }}>
                               {v.nameTr || v.name}
                             </div>
-                            {v.description && (
+                            {(v.descriptionTr || v.description) && (
                               <div style={{ fontSize: '12px', color: 'var(--text-subtle)', marginTop: '2px' }}>
-                                {v.description}
+                                {v.descriptionTr || v.description}
                               </div>
                             )}
                           </div>

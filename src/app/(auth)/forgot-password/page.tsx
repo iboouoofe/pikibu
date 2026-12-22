@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
       
       {/* Header Graphics */}
       <div style={{ padding: '60px 24px 24px', textAlign: 'center', position: 'relative' }}>
-        <Link href="/login" style={{ position: 'absolute', top: '52px', left: '20px', color: 'var(--text-primary)', background: 'var(--bg-surface)', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-light)' }}>
+        <Link href="/login" aria-label="Giriş sayfasına dön" style={{ position: 'absolute', top: '52px', left: '20px', color: 'var(--text-primary)', background: 'var(--bg-surface)', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-light)' }}>
           <ArrowLeft size={20} />
         </Link>
 
@@ -30,12 +30,12 @@ export default function ForgotPasswordPage() {
         }}>
           
           <div style={{ marginBottom: '32px' }}>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>E-Posta Adresi</label>
+            <label htmlFor="forgot-email" style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>E-Posta Adresi</label>
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: '16px' }}>
                 <Mail size={20} color="var(--text-muted)" />
               </div>
-              <input type="email" placeholder="ornek@mail.com" required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid var(--border-medium)', background: 'var(--bg-surface)', fontSize: '16px', outline: 'none' }} />
+              <input id="forgot-email" name="email" type="email" autoComplete="email" placeholder="ornek@mail.com" required style={{ width: '100%', padding: '16px 16px 16px 48px', borderRadius: '16px', border: '1px solid var(--border-medium)', background: 'var(--bg-surface)', fontSize: '16px', outline: 'none' }} />
             </div>
           </div>
 

@@ -33,7 +33,7 @@ export default function ThemeSettingsPage() {
         position: 'sticky', top: 0, zIndex: 40,
         display: 'flex', alignItems: 'center', gap: '16px'
       }}>
-        <Link href="/settings" style={{ color: 'var(--text-primary)' }}>
+        <Link href="/settings" aria-label="Ayarlara dön" style={{ color: 'var(--text-primary)' }}>
           <ArrowLeft size={24} />
         </Link>
         <h1 style={{ fontSize: '20px', fontWeight: 700, margin: 0 }}>Görünüm ve Tema</h1>

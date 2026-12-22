@@ -3,7 +3,7 @@ import LeapsClient from './LeapsClient'
 import { getLeaps, getDashboardData } from '../actions'
 
 export const metadata: Metadata = {
-  title: 'Büyüme Atakları | Pikibu',
+  title: 'Büyüme Atakları',
 }
 
 export default async function LeapsPage() {

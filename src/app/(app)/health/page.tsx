@@ -3,7 +3,7 @@ import HealthClient from './HealthClient'
 import { getVaccines, getDashboardData } from '../actions'
 
 export const metadata: Metadata = {
-  title: 'Sağlık & Aşı Takvimi | Pikibu',
+  title: 'Sağlık & Aşı Takvimi',
 }
 
 export default async function HealthPage() {

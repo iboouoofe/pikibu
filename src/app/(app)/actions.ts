@@ -1,10 +1,8 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/lib/prisma'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
-
-const prisma = new PrismaClient()
 
 // Dashboard Actions
 export async function getDashboardData() {
@@ -53,7 +51,7 @@ export async function getSolidFoods() {
   try {
     return await prisma.solidFood.findMany({ where: { isActive: true } })
   } catch (err) {
-    console.warn('getSolidFoods notice:', err)
+    console.warn('getSolidFoods notice:', err instanceof Error ? err.message.split('\n').pop() : err)
     return []
   }
 }
@@ -62,7 +60,7 @@ export async function getRecipes() {
   try {
     return await prisma.recipe.findMany({ where: { isActive: true } })
   } catch (err) {
-    console.warn('getRecipes notice:', err)
+    console.warn('getRecipes notice:', err instanceof Error ? err.message.split('\n').pop() : err)
     return []
   }
 }
@@ -95,7 +93,7 @@ export async function getVaccines() {
   try {
     return await prisma.vaccineSchedule.findMany({ where: { isActive: true }, orderBy: { ageMonths: 'asc' } })
   } catch (err) {
-    console.warn('getVaccines notice:', err)
+    console.warn('getVaccines notice:', err instanceof Error ? err.message.split('\n').pop() : err)
     return []
   }
 }
@@ -187,7 +185,7 @@ export async function getLeaps() {
   try {
     return await prisma.leapWeek.findMany({ where: { isActive: true }, orderBy: { startWeek: 'asc' } })
   } catch (err) {
-    console.warn('getLeaps notice:', err)
+    console.warn('getLeaps notice:', err instanceof Error ? err.message.split('\n').pop() : err)
     return []
   }
 }

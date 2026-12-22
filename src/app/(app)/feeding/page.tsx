@@ -3,7 +3,7 @@ import FeedingClient from './FeedingClient'
 import { getSolidFoods, getRecipes, getDashboardData } from '../actions'
 
 export const metadata: Metadata = {
-  title: 'Beslenme & Ek Gıda | Pikibu',
+  title: 'Beslenme & Ek Gıda',
 }
 
 export default async function FeedingPage() {

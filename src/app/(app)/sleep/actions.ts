@@ -1,10 +1,8 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/lib/prisma'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
-
-const prisma = new PrismaClient()
 
 export async function saveSleepLog(startTime: any, endTime: any, isNight: boolean) {
   const fallbackRecord = {

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Giriş Yap',
+  title: {
+    template: '%s | Pikibu',
+    default: 'Giriş Yap | Pikibu',
+  },
 }
 
 export default function AuthLayout({

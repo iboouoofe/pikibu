@@ -83,7 +83,7 @@ export default function BabySettingsPage() {
         position: 'sticky', top: 0, zIndex: 40,
         display: 'flex', alignItems: 'center', gap: '16px'
       }}>
-        <Link href="/settings" style={{ color: 'var(--text-primary)' }}>
+        <Link href="/settings" aria-label="Ayarlara dön" style={{ color: 'var(--text-primary)' }}>
           <ArrowLeft size={24} />
         </Link>
         <h1 style={{ fontSize: '20px', fontWeight: 700, margin: 0 }}>Bebek Profili</h1>
@@ -109,10 +109,12 @@ export default function BabySettingsPage() {
             )}
 
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
+              <label htmlFor="baby-name" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
                 <Baby size={16} /> Bebeğin Adı
               </label>
               <input
+                id="baby-name"
+                name="babyName"
                 type="text"
                 required
                 value={babyName}
@@ -123,10 +125,12 @@ export default function BabySettingsPage() {
             </div>
 
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
+              <label htmlFor="baby-birth-date" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
                 <Calendar size={16} /> Doğum Tarihi
               </label>
               <input
+                id="baby-birth-date"
+                name="birthDate"
                 type="date"
                 required
                 max={maxDate}

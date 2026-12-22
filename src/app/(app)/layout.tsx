@@ -1,13 +1,8 @@
-import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import AppBottomNav from '@/components/app/AppBottomNav'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
-
-export const metadata: Metadata = {
-  title: 'Pikibu',
-}
 
 export default async function AppLayout({
   children,
