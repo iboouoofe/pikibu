@@ -14,7 +14,7 @@ export const config = {
      * - favicon.ico (favicon file)
      * Feel free to modify this pattern to include more paths.
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/health|manifest.webmanifest|manifest.json|sounds/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|wav|ogg|m4a|ico)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/health|privacy|privacy-policy|manifest.webmanifest|manifest.json|sounds/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|wav|ogg|m4a|ico)$).*)',
   ],
 }
 

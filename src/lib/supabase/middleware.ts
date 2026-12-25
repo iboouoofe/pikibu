@@ -34,8 +34,13 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname
 
-  // Allow /auth routes and static sound files without redirection
-  if (pathname.startsWith('/auth') || pathname.startsWith('/sounds')) {
+  // Allow /auth, /privacy, and static sound files without redirection
+  if (
+    pathname.startsWith('/auth') ||
+    pathname.startsWith('/sounds') ||
+    pathname === '/privacy' ||
+    pathname === '/privacy-policy'
+  ) {
     return supabaseResponse
   }
 

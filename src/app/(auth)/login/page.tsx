@@ -47,12 +47,19 @@ function LoginPageInner() {
       title="Giriş Yapın 🧸"
       subtitle="Bebeğinizin uyku, beslenme ve atak haftalarını takip edin."
       footer={
-        <p style={{ textAlign: 'center', fontSize: '15px', color: 'var(--text-muted)' }}>
-          Hesabınız yok mu?{' '}
-          <Link href="/register" id="go-register" style={{ color: '#FF375F', fontWeight: 600 }}>
-            Hesap oluşturun
-          </Link>
-        </p>
+        <>
+          <p style={{ textAlign: 'center', fontSize: '15px', color: 'var(--text-muted)' }}>
+            Hesabınız yok mu?{' '}
+            <Link href="/register" id="go-register" style={{ color: '#FF375F', fontWeight: 600 }}>
+              Hesap oluşturun
+            </Link>
+          </p>
+          <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-subtle)', marginTop: '12px' }}>
+            <Link href="/privacy" style={{ color: 'var(--text-muted)', textDecoration: 'underline' }}>
+              Gizlilik Politikası
+            </Link>
+          </p>
+        </>
       }
     >
       {errorMessage && (
