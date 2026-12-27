@@ -54,7 +54,16 @@ function LoginPageInner() {
               Hesap oluşturun
             </Link>
           </p>
-          <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-subtle)', marginTop: '12px' }}>
+          <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-subtle)', marginTop: '12px', display: 'flex', justifyContent: 'center', gap: '14px' }}>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.pikibu.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--text-muted)', textDecoration: 'underline' }}
+            >
+              Google Play&apos;den İndir
+            </a>
+            <span>·</span>
             <Link href="/privacy" style={{ color: 'var(--text-muted)', textDecoration: 'underline' }}>
               Gizlilik Politikası
             </Link>
